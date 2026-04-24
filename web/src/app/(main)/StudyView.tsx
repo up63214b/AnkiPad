@@ -13,7 +13,7 @@ interface StudyViewProps {
 
 // 学習画面のクライアントコンポーネント
 export default function StudyView({ initialCards }: StudyViewProps) {
-  const [cards, setCards] = useState<Card[]>(initialCards);
+  const [cards] = useState<Card[]>(initialCards);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isComplete, setIsComplete] = useState(initialCards.length === 0);
   const [results, setResults] = useState({ good: 0, hard: 0, again: 0 });

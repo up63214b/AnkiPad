@@ -17,6 +17,7 @@ export default function SettingsView({ email, decks }: SettingsViewProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const supabase = createClient();
+  const hasDecks = decks.length > 0;
 
   // ログアウト
   async function handleLogout() {
@@ -28,6 +29,10 @@ export default function SettingsView({ email, decks }: SettingsViewProps) {
   async function handleImport(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (!importDeckId) {
+      setImportResult("先にデッキを作成してください。");
+      return;
+    }
 
     setLoading(true);
     setImportResult(null);
@@ -167,6 +172,7 @@ export default function SettingsView({ email, decks }: SettingsViewProps) {
             <select
               value={importDeckId}
               onChange={(e) => setImportDeckId(e.target.value)}
+              disabled={!hasDecks}
               className="w-full py-2 px-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               {decks.map((d) => (
@@ -174,11 +180,17 @@ export default function SettingsView({ email, decks }: SettingsViewProps) {
               ))}
             </select>
           </div>
+          {!hasDecks && (
+            <p className="text-sm text-amber-700 dark:text-amber-300">
+              インポート前にデッキが必要です。通常は「一般」デッキが自動作成されます。
+            </p>
+          )}
           <input
             ref={fileInputRef}
             type="file"
             accept=".csv"
             onChange={handleImport}
+            disabled={!hasDecks}
             className="w-full text-sm"
           />
           {importResult && (

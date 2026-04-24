@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import type { Deck } from "@/types/database";
 
@@ -21,7 +20,6 @@ export default function DecksView({ initialDecks }: DecksViewProps) {
   const [loading, setLoading] = useState(false);
 
   const supabase = createClient();
-  const router = useRouter();
 
   function openModal(deck?: Deck) {
     if (deck) {

@@ -23,6 +23,7 @@ export default function CardsView({ initialCards, decks }: CardsViewProps) {
 
   const supabase = createClient();
   const router = useRouter();
+  const hasDecks = decks.length > 0;
 
   // 検索フィルタ
   const filtered = cards.filter(
@@ -51,7 +52,7 @@ export default function CardsView({ initialCards, decks }: CardsViewProps) {
 
   // カード保存
   async function handleSave() {
-    if (!front.trim() || !back.trim()) return;
+    if (!front.trim() || !back.trim() || !deckId) return;
     setLoading(true);
 
     if (editingCard) {
@@ -95,11 +96,18 @@ export default function CardsView({ initialCards, decks }: CardsViewProps) {
         <h1 className="text-2xl font-bold">カード</h1>
         <button
           onClick={() => openModal()}
+          disabled={!hasDecks}
           className="py-2 px-4 rounded-xl bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors"
         >
           + 追加
         </button>
       </div>
+
+      {!hasDecks && (
+        <div className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-100">
+          カードを追加する前にデッキが必要です。デッキ画面で「一般」デッキが作成されていない場合は、ページを再読み込みしてください。
+        </div>
+      )}
 
       {/* 検索 */}
       <input
@@ -217,7 +225,7 @@ export default function CardsView({ initialCards, decks }: CardsViewProps) {
               </button>
               <button
                 onClick={handleSave}
-                disabled={loading || !front.trim() || !back.trim()}
+                disabled={loading || !front.trim() || !back.trim() || !deckId}
                 className="flex-1 py-2.5 rounded-xl bg-blue-600 text-white font-medium hover:bg-blue-700 disabled:opacity-50 transition-colors"
               >
                 {loading ? "保存中..." : "保存"}

@@ -16,6 +16,13 @@ export default async function MainLayout({
     redirect("/auth/login");
   }
 
+  // マイグレーション未適用環境でも最初のデッキを必ず用意する
+  const { data: decks } = await supabase.from("decks").select("id").limit(1);
+
+  if (!decks || decks.length === 0) {
+    await supabase.from("decks").insert({ user_id: user.id, name: "一般" });
+  }
+
   return (
     <div className="min-h-screen">
       <Sidebar />
